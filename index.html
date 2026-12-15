@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Love Surprise ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #773b55;
+    background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7ef);
+}
+
+.page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* PAGE 1 */
+
+#page1 {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.card {
+    width: min(520px, 94vw);
+    padding: 35px 20px;
+    background: #ffffffdc;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px #bd628329;
+}
+
+h1 {
+    color: #a83261;
+    font-size: clamp(26px, 6vw, 40px);
+}
+
+.heart {
+    border: none;
+    background: transparent;
+    font-size: clamp(85px, 18vw, 125px);
+    cursor: pointer;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.07); }
+}
+
+.percentage {
+    font-size: 38px;
+    font-weight: bold;
+    color: #e34e83;
+    margin: 10px;
+}
+
+.explanation {
+    max-width: 390px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* PAGE 2 */
+
+#page2 {
+    display: none;
+}
+
+#page2.active {
+    display: block;
+}
+
+.heading {
+    position: absolute;
+    top: 18px;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+    padding: 0 12px;
+}
+
+.heading h1 {
+    font-size: clamp(22px, 5vw, 34px);
+    margin-bottom: 5px;
+}
+
+.heading p {
+    margin: 0;
+}
+
+.love-line {
+    position: absolute;
+    top: 23%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(88%, 650px);
+    min-height: 75px;
+    padding: 17px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: clamp(17px, 3.5vw, 24px);
+    font-weight: bold;
+    line-height: 1.4;
+    color: #963b61;
+    background: #ffffffdf;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #a84c6d25;
+    opacity: 0;
+    transition: opacity .4s;
+    z-index: 6;
+}
+
+.love-line.show {
+    opacity: 1;
+}
+
+/* ORIGINAL DUDU CHARACTER */
+
+.character {
+    position: absolute;
+    left: 3%;
+    bottom: 8%;
+    width: clamp(120px, 21vw, 190px);
+    height: clamp(160px, 28vw, 240px);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.body {
+    position: absolute;
+    bottom: 0;
+    left: 13%;
+    width: 74%;
+    height: 54%;
+    background: linear-gradient(145deg, #c18a61, #89502f);
+    border: 3px solid #74452e;
+    border-radius: 48% 48% 38% 38%;
+}
+
+.head {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 61%;
+    background: linear-gradient(145deg, #d3a078, #9b603d);
+    border: 3px solid #74452e;
+    border-radius: 48% 48% 44% 44%;
+    z-index: 2;
+}
+
+.ear {
+    position: absolute;
+    top: -7%;
+    width: 28%;
+    height: 28%;
+    background: #a96c48;
+    border: 3px solid #74452e;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.ear.left { left: 3%; }
+.ear.right { right: 3%; }
+
+.eye {
+    position: absolute;
+    top: 43%;
+    width: 7px;
+    height: 10px;
+    background: #38251e;
+    border-radius: 50%;
+}
+
+.eye.left { left: 30%; }
+.eye.right { right: 30%; }
+
+.cheek {
+    position: absolute;
+    top: 56%;
+    width: 18%;
+    height: 9%;
+    background: #ef9a9b99;
+    border-radius: 50%;
+}
+
+.cheek.left { left: 16%; }
+.cheek.right { right: 16%; }
+
+.mouth {
+    position: absolute;
+    top: 55%;
+    left: 43%;
+    width: 14%;
+    height: 9%;
+    border-bottom: 2px solid #553326;
+    border-radius: 0 0 50% 50%;
+}
+
+.mouth.happy {
+    height: 16%;
+    border-bottom: 3px solid #553326;
+}
+
+.mouth.sad {
+    top: 62%;
+    height: 12%;
+    border: 0;
+    border-top: 3px solid #553326;
+    border-radius: 50% 50% 0 0;
+}
+
+/* RIGHT HAND */
+
+.ask-hand {
+    position: absolute;
+    z-index: 3;
+    right: -9%;
+    bottom: 35%;
+    width: 37px;
+    height: 35px;
+    background: #bd825a;
+    border: 3px solid #74452e;
+    border-radius: 50%;
+    animation: ask 1.5s infinite alternate;
+}
+
+@keyframes ask {
+    from { transform: translateY(0); }
+    to { transform: translateY(-9px); }
+}
+
+/* LEFT ARM */
+
+.stretch-arm {
+    position: absolute;
+    left: 57%;
+    top: 51%;
+    width: 0;
+    height: 30px;
+    border: 3px solid #74452e;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #c18a61, #9b603d);
+    transform-origin: left center;
+    transform: rotate(-35deg);
+    z-index: 3;
+    transition: width .12s linear;
+}
+
+.stretch-arm::after {
+    content: "";
+    position: absolute;
+    right: -24px;
+    top: -9px;
+    width: 32px;
+    height: 32px;
+    background: #bd825a;
+    border: 3px solid #74452e;
+    border-radius: 50%;
+}
+
+/* HOLD BUTTON */
+
+.hold-zone {
+    position: absolute;
+    left: 2%;
+    bottom: 7%;
+    width: clamp(125px, 23vw, 205px);
+    height: clamp(170px, 29vw, 255px);
+    border: none;
+    background: transparent;
+    z-index: 10;
+    touch-action: none;
+    cursor: pointer;
+}
+
+.instruction {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 430px);
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+    background: #ffffffed;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #82415a24;
+    z-index: 12;
+}
+
+.instruction small {
+    display: block;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+/* CHU CHU WARNINGS */
+
+.warning {
+    position: absolute;
+    z-index: 20;
+    padding: 12px 17px;
+    background: #fff8d9;
+    border: 2px solid #f3c75c;
+    color: #9b5b18;
+    border-radius: 18px;
+    font-weight: bold;
+    box-shadow: 0 8px 25px #7c4b2328;
+    animation: pop .35s ease-out;
+    text-align: center;
+}
+
+.warning.big {
+    left: 50%;
+    top: 43%;
+    transform: translateX(-50%);
+    width: min(88%, 430px);
+    font-size: clamp(18px, 4vw, 24px);
+}
+
+.warning.small {
+    font-size: 14px;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: .2;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* CARTOON CLEANUP */
+
+.puddle {
+    position: absolute;
+    z-index: 5;
+    left: 14%;
+    bottom: 5%;
+    width: 90px;
+    height: 23px;
+    background: #f5d75d;
+    border: 2px solid #d8ad35;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.puddle.show {
+    opacity: 1;
+}
+
+.cleaner {
+    position: absolute;
+    left: 22%;
+    bottom: 7%;
+    font-size: 30px;
+    z-index: 7;
+    opacity: 0;
+}
+
+.cleaner.show {
+    opacity: 1;
+    animation: wipe 1s infinite alternate;
+}
+
+@keyframes wipe {
+    to { transform: translateX(35px) rotate(20deg); }
+}
+
+/* FLOATING HEARTS */
+
+.float-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #f18bab;
+    opacity: .5;
+    animation: floatUp 7s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.music {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 30;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 20px;
+    background: #ffffffd9;
+    color: #914360;
+}
+
+/* NEW: FOREVER PROMISE */
+
+.promise-box {
+    position: absolute;
+    left: 50%;
+    bottom: 105px;
+    transform: translate(-50%, 25px);
+    width: min(88%, 340px);
+    padding: 20px;
+    background: #fffdfd;
+    border: 2px solid #f6c6d7;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px #a84c6d35;
+    text-align: center;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s ease, transform .8s ease, visibility .8s;
+}
+
+.promise-box.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.promise-box h2 {
+    font-size: 21px;
+    color: #b83e70;
+    margin: 0 0 8px;
+}
+
+.promise-box p {
+    font-size: 14px;
+    margin: 0 0 15px;
+    line-height: 1.5;
+}
+
+.fingerprint {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto;
+    border: 3px solid #e7a2bb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 39px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    position: relative;
+    background: #fff1f6;
+}
+
+.fingerprint.holding {
+    animation: fingerprintPulse .7s infinite alternate;
+    border-color: #d34f83;
+}
+
+@keyframes fingerprintPulse {
+    from {
+        box-shadow: 0 0 0 0 #ed9fbd44;
+    }
+    to {
+        box-shadow: 0 0 0 12px #ed9fbd22;
+    }
+}
+
+.promise-progress {
+    width: 100%;
+    height: 8px;
+    margin-top: 15px;
+    border-radius: 20px;
+    background: #f8dce7;
+    overflow: hidden;
+}
+
+.promise-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ed80a8, #c83d75);
+    border-radius: 20px;
+}
+
+.promise-countdown {
+    margin-top: 9px;
+    font-weight: bold;
+    color: #b83e70;
+    font-size: 17px;
+}
+
+/* PROMISE SUCCESS */
+
+.promise-success {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7ef);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease;
+}
+
+.promise-success.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.promise-success h1 {
+    font-size: clamp(28px, 7vw, 43px);
+}
+
+.promise-success p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.success-hearts {
+    font-size: 38px;
+    margin-top: 20px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@media(max-width:600px) {
+    .character {
+        left: 2%;
+        bottom: 14%;
+    }
+
+    .hold-zone {
+        left: 1%;
+        bottom: 12%;
+    }
+
+    .love-line {
+        top: 27%;
+    }
+
+    .heading {
+        top: 55px;
+    }
+
+    .instruction {
+        bottom: 12px;
+    }
+
+    .promise-box {
+        bottom: 105px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<section id="page1" class="page active">
+    <div class="card">
+
+        <h1>Do you know how much I love you?</h1>
+
+        <p>I have a tiny little way to show you… ❤️</p>
+
+        <button class="heart" id="heartButton">❤️</button>
+
+        <div class="percentage" id="percentage">0.00%</div>
+
+        <p class="explanation">
+            0.01% love because even I don't know what
+            100% of my love for you would be.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- SECOND PAGE -->
+
+<section id="page2" class="page">
+
+    <button class="music" id="musicButton">♫ Music: off</button>
+
+    <div class="heading">
+        <h1>One little hand, an endless amount of love 🤎</h1>
+        <p>Come on, hold Dudu's hand…</p>
+    </div>
+
+    <div class="love-line" id="loveLine"></div>
+
+    <div class="character" id="character">
+
+        <div class="stretch-arm" id="stretchArm"></div>
+
+        <div class="body"></div>
+
+        <div class="head">
+
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+
+            <div class="mouth" id="mouth"></div>
+
+        </div>
+
+        <div class="ask-hand"></div>
+
+        <div class="puddle" id="puddle"></div>
+        <div class="cleaner" id="cleaner">🧽</div>
+
+    </div>
+
+    <button class="hold-zone" id="holdZone"
+            aria-label="Hold Dudu's hand"></button>
+
+    <div class="instruction" id="instruction">
+        Hold my hand to know my love for you ❤️
+        <small>Press and keep holding Dudu's hand</small>
+    </div>
+
+    <!-- NEW FOREVER PROMISE POPUP -->
+
+    <div class="promise-box" id="promiseBox">
+
+        <h2>Wanna hold on forever? ❤️</h2>
+
+        <p>One little promise, a million tomorrows...</p>
+
+        <div class="fingerprint" id="fingerprint">
+            👆
+        </div>
+
+        <div class="promise-countdown" id="promiseCountdown">
+            Touch and hold ❤️
+        </div>
+
+        <div class="promise-progress">
+            <div class="promise-progress-fill" id="promiseProgressFill"></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROMISE SUCCESS SCREEN -->
+
+<div class="promise-success" id="promiseSuccess">
+
+    <h1>PROMISE SEALED FOREVER! ❤️</h1>
+
+    <p>
+        One promise.<br>
+        A million tomorrows.<br>
+        Always you and me. 🥹
+    </p>
+
+    <div class="success-hearts">❤️ 💗 ❤️</div>
+
+</div>
+
+
+<script>
+
+/* ELEMENTS */
+
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+const heartButton = document.getElementById("heartButton");
+const percentage = document.getElementById("percentage");
+
+const holdZone = document.getElementById("holdZone");
+const instruction = document.getElementById("instruction");
+
+const loveLine = document.getElementById("loveLine");
+const stretchArm = document.getElementById("stretchArm");
+
+const mouth = document.getElementById("mouth");
+
+const puddle = document.getElementById("puddle");
+const cleaner = document.getElementById("cleaner");
+
+const musicButton = document.getElementById("musicButton");
+
+/* NEW PROMISE ELEMENTS */
+
+const promiseBox = document.getElementById("promiseBox");
+const fingerprint = document.getElementById("fingerprint");
+const promiseCountdown = document.getElementById("promiseCountdown");
+const promiseProgressFill = document.getElementById("promiseProgressFill");
+const promiseSuccess = document.getElementById("promiseSuccess");
+
+
+/* LOVE MESSAGES */
+
+const loveMessages = [
+
+    "Yes, I want you.",
+    "Yes, I miss you.",
+    "Yes, I care about you.",
+    "Yes, you're in my mind 24/7.",
+    "Yes, I'm obsessed with you.",
+    "Yes, I'm in love with you.",
+    "Yes, this is forever.",
+    "Yes: I will always love you......",
+
+    "If I could choose again, I'd still choose you. Every single time.",
+    "You're my favourite notification and my favourite person.",
+    "I wish I could hug you right now and never let go.",
+    "Even on my busiest days, a little part of my mind is always with you.",
+    "You make ordinary days feel special.",
+    "I don't need a perfect life. I just want you in mine.",
+    "If home were a person, it would be you.",
+    "I hope you know how precious you are to me.",
+
+    "I may not be beside you every second, but my heart never leaves you.",
+    "I want to be the person you can run to, even on your worst days.",
+    "I wish you could see yourself through my eyes. You'd understand why I adore you.",
+    "No matter how many times we meet, I'll always miss you after goodbye.",
+    "I want to celebrate your little victories and hold you through your difficult days.",
+    "Growing old sounds beautiful, as long as I get to do it with you.",
+    "You don't have to be perfect for me. Just be you.",
+
+    "Breaking news: Someone is ridiculously, hopelessly in love with you.",
+    "Sorry, there's no unsubscribe option. You're stuck with me.",
+    "My heart has officially made you its permanent resident.",
+    "I tried to stop thinking about you. My brain refused.",
+    "Warning: This bear has unlimited hugs and one favourite girl."
+
+];
+
+
+/* PAGE 1: SECRET 23 CLICKS */
+
+let clicks = 0;
+
+heartButton.addEventListener("click", () => {
+
+    clicks++;
+
+    percentage.textContent = (clicks * 0.01).toFixed(2) + "%";
+
+    heartButton.animate(
+        [
+            { transform: "scale(1)" },
+            { transform: "scale(1.25)" },
+            { transform: "scale(1)" }
+        ],
+        { duration: 250 }
+    );
+
+    if (clicks === 23) {
+
+        page1.classList.remove("active");
+        page2.classList.add("active");
+
+        setTimeout(() => {
+            loveLine.textContent = "I've been waiting for your hand… ❤️";
+            loveLine.classList.add("show");
+        }, 600);
+
+    }
+
+});
+
+
+/* DUDU EXPRESSIONS */
+
+function setMood(mood) {
+
+    mouth.className = "mouth";
+
+    if (mood === "happy") {
+        mouth.classList.add("happy");
+    }
+
+    if (mood === "sad") {
+        mouth.classList.add("sad");
+    }
+
+}
+
+
+/* LOVE MESSAGE ROTATION */
+
+let messageIndex = 0;
+let messageTimer = null;
+
+function showNextMessage() {
+
+    loveLine.classList.remove("show");
+
+    setTimeout(() => {
+
+        loveLine.textContent =
+            loveMessages[messageIndex % loveMessages.length];
+
+        messageIndex++;
+
+        loveLine.classList.add("show");
+
+    }, 250);
+
+}
+
+
+/* HOLD AND STRETCH */
+
+/* CHANGED: 45 seconds to stretch */
+
+let holding = false;
+let holdStart = 0;
+let accumulatedTime = 0;
+let lastFrame = 0;
+
+let stretchFrame = null;
+let gagStarted = false;
+let gagFinished = false;
+
+const stretchDuration = 45;
+const chuChuTime = 30;
+
+let warningTimers = [];
+
+
+/* NEW: PROMISE TIMER VARIABLES */
+
+let promiseDelayStarted = false;
+let promiseDelayTimer = null;
+
+let fingerprintHolding = false;
+let fingerprintTimer = null;
+let fingerprintStart = 0;
+
+const PROMISE_DELAY = 60000;
+const PROMISE_DURATION = 5000;
+
+
+/* START HOLDING */
+
+function startHolding(event) {
+
+    if (holding) return;
+
+    holding = true;
+
+    holdStart = Date.now();
+
+    setMood("happy");
+
+    instruction.innerHTML =
+        "Dudu is so happy you're holding his hand! 🤎" +
+        "<small>Keep holding… there's more love coming</small>";
+
+    showNextMessage();
+
+    messageTimer = setInterval(() => {
+
+        if (holding && !gagFinished) {
+            showNextMessage();
+        }
+
+    }, 4200);
+
+    if (event && holdZone.setPointerCapture) {
+        try {
+            holdZone.setPointerCapture(event.pointerId);
+        } catch (error) {}
+    }
+
+    /*
+       NEW:
+       Start the one-minute promise timer
+       only on the first hand-hold.
+    */
+
+    if (!promiseDelayStarted) {
+
+        promiseDelayStarted = true;
+
+        promiseDelayTimer = setTimeout(() => {
+
+            promiseBox.classList.add("show");
+
+        }, PROMISE_DELAY);
+
+    }
+
+    lastFrame = performance.now();
+
+    cancelAnimationFrame(stretchFrame);
+
+    // Restore fast frame updates for the stretching animation.
+    stretchArm.style.transition = "width .12s linear";
+
+    stretchFrame = requestAnimationFrame(animateStretch);
+
+}
+
+
+/* ANIMATE STRETCH */
+
+function animateStretch(timestamp) {
+
+    if (!holding) return;
+
+    const delta = (timestamp - lastFrame) / 1000;
+
+    lastFrame = timestamp;
+
+    accumulatedTime += delta;
+
+    const progress = Math.min(accumulatedTime / stretchDuration, 1);
+
+    const maximumWidth = Math.max(
+        window.innerWidth * 1.65,
+        window.innerHeight * 1.8
+    );
+
+    stretchArm.style.width = (maximumWidth * progress) + "px";
+
+    if (accumulatedTime >= chuChuTime && !gagStarted) {
+        startChuChuSequence();
+    }
+
+    stretchFrame = requestAnimationFrame(animateStretch);
+
+}
+
+
+/* STOP HOLDING */
+
+function stopHolding() {
+
+    if (!holding) return;
+
+    holding = false;
+
+    clearInterval(messageTimer);
+
+    setMood("sad");
+
+    loveLine.textContent = "Awww… don't let go yet 🥺";
+    loveLine.classList.add("show");
+
+    instruction.innerHTML =
+        "Dudu misses your hand… 🥺" +
+        "<small>Hold again to make him happy</small>";
+
+    cancelAnimationFrame(stretchFrame);
+
+    /*
+       CHANGED:
+       The arm now takes 20 seconds to return.
+    */
+
+    stretchArm.style.transition = "width 20s ease";
+    stretchArm.style.width = "0px";
+
+    setTimeout(() => {
+        stretchArm.style.transition = "width .12s linear";
+    }, 20100);
+
+}
+
+
+holdZone.addEventListener("pointerdown", startHolding);
+holdZone.addEventListener("pointerup", stopHolding);
+holdZone.addEventListener("pointercancel", stopHolding);
+holdZone.addEventListener("lostpointercapture", stopHolding);
+
+window.addEventListener("blur", stopHolding);
+
+
+/* CHU CHU WARNING SEQUENCE */
+
+function addWarning(text, x, y, big = false) {
+
+    const warning = document.createElement("div");
+
+    warning.className = "warning";
+
+    if (big) {
+        warning.classList.add("big");
+    } else {
+        warning.classList.add("small");
+        warning.style.left = x + "%";
+        warning.style.top = y + "%";
+    }
+
+    warning.textContent = text;
+
+    page2.appendChild(warning);
+
+    return warning;
+
+}
+
+
+function startChuChuSequence() {
+
+    gagStarted = true;
+
+    setMood("worried");
+
+    addWarning(
+        "WAIT! Let me go for chu chu and come! 🚽",
+        50,
+        43,
+        true
+    );
+
+    warningTimers.push(setTimeout(() => {
+
+        addWarning("🚽 Chu Chu Warning!", 8, 25);
+
+    }, 2000));
+
+
+    warningTimers.push(setTimeout(() => {
+
+        addWarning("🚽 Chu Chu Warning!", 68, 18);
+
+    }, 4000));
+
+
+    warningTimers.push(setTimeout(() => {
+
+        const positions = [
+            [8, 58],
+            [31, 37],
+            [69, 55],
+            [45, 70],
+            [78, 34],
+            [22, 17],
+            [55, 14],
+            [86, 68],
+            [37, 80],
+            [61, 42]
+        ];
+
+        positions.forEach((position, index) => {
+
+            setTimeout(() => {
+
+                addWarning(
+                    "Chu Chu Warning! 🚽",
+                    position[0],
+                    position[1]
+                );
+
+            }, index * 100);
+
+        });
+
+        setMood("worried");
+
+    }, 6000));
+
+
+    warningTimers.push(setTimeout(() => {
+
+        addWarning("WAIT!! 😳", 50, 50, true);
+
+        setMood("sad");
+
+        puddle.classList.add("show");
+
+    }, 7600));
+
+
+    warningTimers.push(setTimeout(() => {
+
+        cleaner.classList.add("show");
+
+        setMood("worried");
+
+    }, 9800));
+
+
+    warningTimers.push(setTimeout(() => {
+
+        puddle.classList.remove("show");
+        cleaner.classList.remove("show");
+
+        document.querySelectorAll(".warning").forEach(warning => {
+            warning.remove();
+        });
+
+        loveLine.textContent =
+            "Sorry baby... where were we? ❤️";
+
+        loveLine.classList.add("show");
+
+        setMood("happy");
+
+        gagFinished = true;
+
+    }, 12300));
+
+}
+
+
+/* NEW: FINGERPRINT PROMISE INTERACTION */
+
+function startFingerprint(event) {
+
+    event.preventDefault();
+
+    if (fingerprintHolding || promiseSuccess.classList.contains("show")) {
+        return;
+    }
+
+    fingerprintHolding = true;
+
+    fingerprintStart = performance.now();
+
+    fingerprint.classList.add("holding");
+
+    promiseCountdown.textContent = "5";
+
+    function updateFingerprint() {
+
+        if (!fingerprintHolding) return;
+
+        const elapsed = performance.now() - fingerprintStart;
+
+        const progress = Math.min(
+            elapsed / PROMISE_DURATION,
+            1
+        );
+
+        const remaining = Math.max(
+            0,
+            Math.ceil((PROMISE_DURATION - elapsed) / 1000)
+        );
+
+        promiseProgressFill.style.width =
+            (progress * 100) + "%";
+
+        promiseCountdown.textContent = remaining;
+
+        if (progress >= 1) {
+
+            fingerprintHolding = false;
+
+            clearInterval(fingerprintTimer);
+            fingerprintTimer = null;
+
+            finishPromise();
+
+        }
+
+    }
+
+    updateFingerprint();
+
+    fingerprintTimer = setInterval(updateFingerprint, 30);
+
+}
+
+
+function stopFingerprint() {
+
+    if (!fingerprintHolding) return;
+
+    fingerprintHolding = false;
+
+    clearInterval(fingerprintTimer);
+
+    fingerprintTimer = null;
+
+    fingerprint.classList.remove("holding");
+
+    promiseProgressFill.style.width = "0%";
+
+    promiseCountdown.textContent = "Try again ❤️";
+
+}
+
+
+function finishPromise() {
+
+    fingerprint.classList.remove("holding");
+
+    promiseBox.classList.remove("show");
+
+    promiseSuccess.classList.add("show");
+
+}
+
+
+/* FINGERPRINT EVENTS */
+
+fingerprint.addEventListener("pointerdown", startFingerprint);
+
+window.addEventListener("pointerup", stopFingerprint);
+window.addEventListener("pointercancel", stopFingerprint);
+
+
+/* FLOATING HEARTS */
+
+setInterval(() => {
+
+    if (!page2.classList.contains("active")) return;
+
+    const heart = document.createElement("span");
+
+    heart.className = "float-heart";
+    heart.textContent = "♥";
+
+    heart.style.left = Math.random() * 95 + "%";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    page2.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+
+}, 1300);
+
+
+/* OPTIONAL GENTLE MUSIC */
+
+let audioContext = null;
+let musicTimer = null;
+let musicOn = false;
+
+musicButton.addEventListener("click", async () => {
+
+    musicOn = !musicOn;
+
+    musicButton.textContent =
+        musicOn ? "♫ Music: on" : "♫ Music: off";
+
+    if (!musicOn) {
+        clearInterval(musicTimer);
+        return;
+    }
+
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) {
+        musicButton.textContent = "Music unavailable";
+        musicOn = false;
+        return;
+    }
+
+    audioContext = audioContext || new AudioContext();
+
+    await audioContext.resume();
+
+    const notes = [523.25, 659.25, 783.99, 659.25];
+
+    let noteIndex = 0;
+
+    function playNote() {
+
+        if (!musicOn) return;
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value =
+            notes[noteIndex++ % notes.length];
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.045,
+            audioContext.currentTime + 0.04
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.48
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.5);
+
+    }
+
+    playNote();
+
+    musicTimer = setInterval(playNote, 650);
+
+});
+
+</script>
+
+</body>
+</html>
